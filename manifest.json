@@ -1,0 +1,462 @@
+{
+  "source": "한국은행, 2023년 산업연관표(연장표), 생산자가격 투입산출표",
+  "year": 2023,
+  "levels": [
+    {
+      "id": "basic",
+      "name": "기본부문",
+      "sheets": [
+        {
+          "id": "s00",
+          "name": "A표_총거래표(생산자)",
+          "title": "투입산출표_총거래표(2023년 기준)",
+          "unit": "단위 : 백만원",
+          "rows": 387,
+          "columns": 397,
+          "file": "basic/s00.json"
+        },
+        {
+          "id": "s01",
+          "name": "A표_수입거래표(생산자)",
+          "title": "투입산출표_수입거래표(2023년 기준)",
+          "unit": "단위 : 백만원",
+          "rows": 381,
+          "columns": 390,
+          "file": "basic/s01.json"
+        },
+        {
+          "id": "s02",
+          "name": "A표_국산거래표(생산자)",
+          "title": "투입산출표_국산거래표(2023년 기준)",
+          "unit": "단위 : 백만원",
+          "rows": 381,
+          "columns": 390,
+          "file": "basic/s02.json"
+        },
+        {
+          "id": "s03",
+          "name": "총투입계수(A)",
+          "title": "투입산출표_총투입계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 387,
+          "columns": 381,
+          "file": "basic/s03.json"
+        },
+        {
+          "id": "s04",
+          "name": "수입투입계수(Am)",
+          "title": "투입산출표_수입투입계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 381,
+          "columns": 381,
+          "file": "basic/s04.json"
+        },
+        {
+          "id": "s05",
+          "name": "국산투입계수(Ad)",
+          "title": "투입산출표_국산투입계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 381,
+          "columns": 381,
+          "file": "basic/s05.json"
+        },
+        {
+          "id": "s06",
+          "name": "생산유발계수",
+          "title": "투입산출표_생산유발계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 382,
+          "columns": 382,
+          "file": "basic/s06.json"
+        },
+        {
+          "id": "s07",
+          "name": "수입유발계수",
+          "title": "투입산출표_수입유발계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 381,
+          "columns": 381,
+          "file": "basic/s07.json"
+        },
+        {
+          "id": "s08",
+          "name": "부가가치유발계수",
+          "title": "투입산출표_부가가치유발계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 381,
+          "columns": 381,
+          "file": "basic/s08.json"
+        },
+        {
+          "id": "s09",
+          "name": "최종수요 항목별 생산유발액",
+          "title": "투입산출표_최종수요 항목별 생산유발액(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 383,
+          "columns": 8,
+          "file": "basic/s09.json"
+        },
+        {
+          "id": "s10",
+          "name": "최종수요 항목별 수입유발액",
+          "title": "투입산출표_최종수요 항목별 수입유발액(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 383,
+          "columns": 8,
+          "file": "basic/s10.json"
+        },
+        {
+          "id": "s11",
+          "name": "최종수요 항목별 부가가치유발액",
+          "title": "투입산출표_최종수요 항목별 부가가치유발액(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 383,
+          "columns": 8,
+          "file": "basic/s11.json"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "name": "통합소분류",
+      "sheets": [
+        {
+          "id": "s00",
+          "name": "A표_총거래표(생산자)",
+          "title": "투입산출표_총거래표(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 172,
+          "columns": 182,
+          "file": "small/s00.json"
+        },
+        {
+          "id": "s01",
+          "name": "A표_수입거래표(생산자)",
+          "title": "투입산출표_수입거래표(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 166,
+          "columns": 175,
+          "file": "small/s01.json"
+        },
+        {
+          "id": "s02",
+          "name": "A표_국산거래표(생산자)",
+          "title": "투입산출표_국산거래표(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 166,
+          "columns": 175,
+          "file": "small/s02.json"
+        },
+        {
+          "id": "s03",
+          "name": "총투입계수(A)",
+          "title": "투입산출표_총투입계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 172,
+          "columns": 166,
+          "file": "small/s03.json"
+        },
+        {
+          "id": "s04",
+          "name": "수입투입계수(Am)",
+          "title": "투입산출표_수입투입계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 166,
+          "columns": 166,
+          "file": "small/s04.json"
+        },
+        {
+          "id": "s05",
+          "name": "국산투입계수(Ad)",
+          "title": "투입산출표_국산투입계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 166,
+          "columns": 166,
+          "file": "small/s05.json"
+        },
+        {
+          "id": "s06",
+          "name": "생산유발계수",
+          "title": "투입산출표_생산유발계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 167,
+          "columns": 167,
+          "file": "small/s06.json"
+        },
+        {
+          "id": "s07",
+          "name": "수입유발계수",
+          "title": "투입산출표_수입유발계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 166,
+          "columns": 166,
+          "file": "small/s07.json"
+        },
+        {
+          "id": "s08",
+          "name": "부가가치유발계수",
+          "title": "투입산출표_부가가치유발계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 166,
+          "columns": 166,
+          "file": "small/s08.json"
+        },
+        {
+          "id": "s09",
+          "name": "최종수요 항목별 생산유발액",
+          "title": "투입산출표_최종수요 항목별 생산유발액(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 168,
+          "columns": 8,
+          "file": "small/s09.json"
+        },
+        {
+          "id": "s10",
+          "name": "최종수요 항목별 수입유발액",
+          "title": "투입산출표_최종수요 항목별 수입유발액(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 168,
+          "columns": 8,
+          "file": "small/s10.json"
+        },
+        {
+          "id": "s11",
+          "name": "최종수요 항목별 부가가치유발액",
+          "title": "투입산출표_최종수요 항목별 부가가치유발액(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 168,
+          "columns": 8,
+          "file": "small/s11.json"
+        }
+      ]
+    },
+    {
+      "id": "medium",
+      "name": "통합중분류",
+      "sheets": [
+        {
+          "id": "s00",
+          "name": "A표_총거래표(생산자)",
+          "title": "투입산출표_총거래표(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 90,
+          "columns": 100,
+          "file": "medium/s00.json"
+        },
+        {
+          "id": "s01",
+          "name": "A표_수입거래표(생산자)",
+          "title": "투입산출표_수입거래표(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 84,
+          "columns": 93,
+          "file": "medium/s01.json"
+        },
+        {
+          "id": "s02",
+          "name": "A표_국산거래표(생산자)",
+          "title": "투입산출표_국산거래표(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 84,
+          "columns": 93,
+          "file": "medium/s02.json"
+        },
+        {
+          "id": "s03",
+          "name": "총투입계수(A)",
+          "title": "투입산출표_총투입계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 90,
+          "columns": 84,
+          "file": "medium/s03.json"
+        },
+        {
+          "id": "s04",
+          "name": "수입투입계수(Am)",
+          "title": "투입산출표_수입투입계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 84,
+          "columns": 84,
+          "file": "medium/s04.json"
+        },
+        {
+          "id": "s05",
+          "name": "국산투입계수(Ad)",
+          "title": "투입산출표_국산투입계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 84,
+          "columns": 84,
+          "file": "medium/s05.json"
+        },
+        {
+          "id": "s06",
+          "name": "생산유발계수",
+          "title": "투입산출표_생산유발계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 85,
+          "columns": 85,
+          "file": "medium/s06.json"
+        },
+        {
+          "id": "s07",
+          "name": "수입유발계수",
+          "title": "투입산출표_수입유발계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 84,
+          "columns": 84,
+          "file": "medium/s07.json"
+        },
+        {
+          "id": "s08",
+          "name": "부가가치유발계수",
+          "title": "투입산출표_부가가치유발계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 84,
+          "columns": 84,
+          "file": "medium/s08.json"
+        },
+        {
+          "id": "s09",
+          "name": "최종수요 항목별 생산유발액",
+          "title": "투입산출표_최종수요 항목별 생산유발액(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 86,
+          "columns": 8,
+          "file": "medium/s09.json"
+        },
+        {
+          "id": "s10",
+          "name": "최종수요 항목별 수입유발액",
+          "title": "투입산출표_최종수요 항목별 수입유발액(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 86,
+          "columns": 8,
+          "file": "medium/s10.json"
+        },
+        {
+          "id": "s11",
+          "name": "최종수요 항목별 부가가치유발액",
+          "title": "투입산출표_최종수요 항목별 부가가치유발액(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 86,
+          "columns": 8,
+          "file": "medium/s11.json"
+        }
+      ]
+    },
+    {
+      "id": "large",
+      "name": "통합대분류",
+      "sheets": [
+        {
+          "id": "s00",
+          "name": "A표_총거래표(생산자)",
+          "title": "투입산출표_총거래표(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 40,
+          "columns": 50,
+          "file": "large/s00.json"
+        },
+        {
+          "id": "s01",
+          "name": "A표_수입거래표(생산자)",
+          "title": "투입산출표_수입거래표(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 34,
+          "columns": 43,
+          "file": "large/s01.json"
+        },
+        {
+          "id": "s02",
+          "name": "A표_국산거래표(생산자)",
+          "title": "투입산출표_국산거래표(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 34,
+          "columns": 43,
+          "file": "large/s02.json"
+        },
+        {
+          "id": "s03",
+          "name": "총투입계수(A)",
+          "title": "투입산출표_총투입계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 40,
+          "columns": 34,
+          "file": "large/s03.json"
+        },
+        {
+          "id": "s04",
+          "name": "수입투입계수(Am)",
+          "title": "투입산출표_수입투입계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 34,
+          "columns": 34,
+          "file": "large/s04.json"
+        },
+        {
+          "id": "s05",
+          "name": "국산투입계수(Ad)",
+          "title": "투입산출표_국산투입계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 34,
+          "columns": 34,
+          "file": "large/s05.json"
+        },
+        {
+          "id": "s06",
+          "name": "생산유발계수",
+          "title": "투입산출표_생산유발계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 35,
+          "columns": 35,
+          "file": "large/s06.json"
+        },
+        {
+          "id": "s07",
+          "name": "수입유발계수",
+          "title": "투입산출표_수입유발계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 34,
+          "columns": 34,
+          "file": "large/s07.json"
+        },
+        {
+          "id": "s08",
+          "name": "부가가치유발계수",
+          "title": "투입산출표_부가가치유발계수표(2023년 가격)",
+          "unit": "계수(배)",
+          "rows": 34,
+          "columns": 34,
+          "file": "large/s08.json"
+        },
+        {
+          "id": "s09",
+          "name": "최종수요 항목별 생산유발액",
+          "title": "투입산출표_최종수요 항목별 생산유발액(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 36,
+          "columns": 8,
+          "file": "large/s09.json"
+        },
+        {
+          "id": "s10",
+          "name": "최종수요 항목별 수입유발액",
+          "title": "투입산출표_최종수요 항목별 수입유발액(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 36,
+          "columns": 8,
+          "file": "large/s10.json"
+        },
+        {
+          "id": "s11",
+          "name": "최종수요 항목별 부가가치유발액",
+          "title": "투입산출표_최종수요 항목별 부가가치유발액(2023년 가격)",
+          "unit": "단위 : 백만원",
+          "rows": 36,
+          "columns": 8,
+          "file": "large/s11.json"
+        }
+      ]
+    }
+  ]
+}

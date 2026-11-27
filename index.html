@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2023 한국은행 산업연관분석(I-O) 시뮬레이터</title>
+  <link rel="stylesheet" href="./style.css" />
+  <!-- 엑셀(.xlsx) 직접 로딩을 위한 SheetJS 라이브러리 -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1>2023 산업연관분석(Input-Output Analysis) 웹 시뮬레이터</h1>
+        <p class="subtitle">한국은행 「2023년 산업연관표(연장표)」 생산자가격 기준 · 대/중/소분류 및 기본부문 통합 분석</p>
+      </div>
+      <div class="badge-group">
+        <span class="badge">기준년도: 2023년 (연장표)</span>
+        <span class="badge">금액단위: 백만 원 (명목)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. 데이터 로딩 및 분류 체계 선택 패널 -->
+    <section class="card control-panel">
+      <h2>1. 투입산출표 자료 불러오기 및 부문 체계 선택</h2>
+      <div class="control-grid">
+        <div class="control-item">
+          <label for="scaleSelect">부문 분류 체계 선택</label>
+          <select id="scaleSelect">
+            <option value="large">통합대분류 (33부문)</option>
+            <option value="medium" selected>통합중분류 (83부문)</option>
+            <option value="small">통합소분류 (165부문)</option>
+            <option value="basic">기본부문 (380부문)</option>
+          </select>
+        </div>
+
+        <div class="control-item">
+          <label>① GitHub 서버 자료 불러오기 (<code>./data/io/</code>)</label>
+          <button id="btnLoadServer" class="btn btn-primary">서버 JSON 투입산출표 불러오기</button>
+        </div>
+
+        <div class="control-item">
+          <label for="excelFileInput">② 로컬 엑셀(.xlsx) 자료 직접 불러오기</label>
+          <div class="file-upload-wrap">
+            <input type="file" id="excelFileInput" accept=".xlsx,.xls" hidden />
+            <button id="btnTriggerExcel" class="btn btn-secondary">엑셀 투입산출표 파일 선택 (.xlsx)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 로딩 상태 및 경로 진단 메시지 -->
+      <div id="statusBanner" class="status-banner info">
+        안내: <strong>[서버 JSON 투입산출표 불러오기]</strong> 또는 <strong>[엑셀 파일 선택]</strong> 버튼을 눌러 자료를 로드하세요.
+      </div>
+    </section>
+
+    <!-- 2. 시트 및 산업 검색·탐색기 -->
+    <section class="card">
+      <div class="section-head">
+        <h2>2. 투입산출표 시트 및 산업 부문 검색</h2>
+        <span id="currentUnitBadge" class="unit-tag">현재 시트 단위: 백만 원</span>
+      </div>
+
+      <div class="search-bar-grid">
+        <div class="control-item">
+          <label for="sheetSelect">투입산출표 시트(표) 선택</label>
+          <select id="sheetSelect" disabled>
+            <option value="">자료를 먼저 불러오세요</option>
+          </select>
+        </div>
+        <div class="control-item">
+          <label for="sectorSearchInput">산업 코드 또는 산업명 검색</label>
+          <input type="text" id="sectorSearchInput" placeholder="예: 반도체, 자동차, 전력, 건설, 01..." disabled />
+        </div>
+        <div class="control-item">
+          <label for="sectorSelect">대상 산업 선택 (파급효과 분석 기준)</label>
+          <select id="sectorSelect" disabled>
+            <option value="">자료를 먼저 불러오세요</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="sheetPreviewTable">
+          <thead>
+            <tr id="previewThead">
+              <th>산업코드</th>
+              <th>산업명</th>
+              <th>산출액 / 계수 값</th>
+              <th>측정 단위</th>
+            </tr>
+          </thead>
+          <tbody id="previewTbody">
+            <tr>
+              <td colspan="4" class="empty-cell">자료 로딩 후 시트별 데이터와 산업 목록이 표시됩니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 산업연관분석 시뮬레이션 (파급효과 및 전·후방 연쇄효과) -->
+    <section class="card">
+      <div class="section-head">
+        <h2>3. 산업연관분석 시뮬레이션 (최종수요 충격 및 연쇄효과)</h2>
+        <span class="unit-tag">모형: 개방형 정태 레온티에프 모형 $(I - A)^{-1}$</span>
+      </div>
+
+      <div class="sim-controls">
+        <div class="control-item">
+          <label for="shockAmount">최종수요(투자·소비·수출) 증가액 입력 (단위: <strong>백만 원</strong>)</label>
+          <input type="number" id="shockAmount" value="10000" min="1" step="100" />
+          <small class="help-text">※ 10,000 백만 원 = 100억 원</small>
+        </div>
+        <div class="control-item">
+          <label for="coeffType">분석 기준 계수표 선택</label>
+          <select id="coeffType">
+            <option value="total">총거래표 기준 (국산 + 수입 포함)</option>
+            <option value="domestic">국산거래표 기준 (국내 파급효과, 수입 누출 제외)</option>
+          </select>
+        </div>
+        <div class="control-item align-end">
+          <button id="btnRunAnalysis" class="btn btn-accent" disabled>파급효과 분석 실행</button>
+        </div>
+      </div>
+
+      <!-- 핵심 지표 KPI 카드 -->
+      <div class="kpi-grid" id="kpiContainer">
+        <div class="kpi-card">
+          <span class="kpi-title">생산유발계수 (열합계)</span>
+          <strong class="kpi-value" id="kpiProdCoeff">-</strong>
+          <span class="kpi-unit">단위: 무차원 계수 (최종수요 1단위당 생산유발액)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">총 생산유발액</span>
+          <strong class="kpi-value" id="kpiProdImpact">-</strong>
+          <span class="kpi-unit">단위: 백만 원</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">부가가치유발액 (추정)</span>
+          <strong class="kpi-value" id="kpiVaImpact">-</strong>
+          <span class="kpi-unit">단위: 백만 원 (부가가치율 반영)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">영향력계수 (후방연쇄효과)</span>
+          <strong class="kpi-value" id="kpiBackward">-</strong>
+          <span class="kpi-unit">단위: 지수 (전산업 평균 = 1.000)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">감응도계수 (전방연쇄효과)</span>
+          <strong class="kpi-value" id="kpiForward">-</strong>
+          <span class="kpi-unit">단위: 지수 (전산업 평균 = 1.000)</span>
+        </div>
+      </div>
+
+      <!-- 상위 파급 산업 결과 표 -->
+      <h3>타 산업별 생산파급효과 상위 15개 부문</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>순위</th>
+              <th>산업코드</th>
+              <th>파급 대상 산업명</th>
+              <th>생산유발계수 (단위: 계수)</th>
+              <th>생산유발액 (단위: 백만 원)</th>
+              <th>파급 비중 (단위: %)</th>
+            </tr>
+          </thead>
+          <tbody id="impactTbody">
+            <tr>
+              <td colspan="6" class="empty-cell">대상 산업을 선택하고 [파급효과 분석 실행]을 누르세요.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>데이터 출처: 한국은행 경제통계시스템(ECOS) 「2023년 산업연관표(연장표)」 (공공누리 제1유형) · 개인정보 미포함 공개 통계 기반</p>
+  </footer>
+
+  <script src="./explorer.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
